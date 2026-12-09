@@ -5,37 +5,6 @@
   AD.CANVAS_WIDTH = CANVAS_WIDTH;
   AD.CANVAS_HEIGHT = CANVAS_HEIGHT;
 
-  const THEME_PALETTES = {
-    forest: {
-      bgTop: "#132a1d",
-      bgBottom: "#0b1912",
-      roadOuter: "#3b2f26",
-      roadInner: "#5c4938",
-      accent: "#22c55e"
-    },
-    snow: {
-      bgTop: "#172a46",
-      bgBottom: "#0f1b2e",
-      roadOuter: "#475569",
-      roadInner: "#94a3b8",
-      accent: "#38bdf8"
-    },
-    canyon: {
-      bgTop: "#361e14",
-      bgBottom: "#1f110b",
-      roadOuter: "#451a03",
-      roadInner: "#78350f",
-      accent: "#f59e0b"
-    },
-    shrine: {
-      bgTop: "#271026",
-      bgBottom: "#140814",
-      roadOuter: "#4c0519",
-      roadInner: "#7f1d1d",
-      accent: "#f43f5e"
-    }
-  };
-
   window.addEventListener("DOMContentLoaded", () => {
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
@@ -380,7 +349,14 @@
       const b = app.battle;
       if (!b) return;
 
-      const palette = THEME_PALETTES[b.level.theme] || THEME_PALETTES.forest;
+      const palettes = AD.THEME_PALETTES || {};
+      const palette = palettes[b.level.theme] || palettes.forest || {
+        bgTop: "#132a1d",
+        bgBottom: "#0b1912",
+        roadOuter: "#3b2f26",
+        roadInner: "#5c4938",
+        accent: "#22c55e"
+      };
 
       // Background gradient
       const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);

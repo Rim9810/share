@@ -112,6 +112,7 @@
         if (!def) return;
 
         const shapeInfo = getShapeInfo(def.attackShape);
+        const rarity = AD.RARITY_META[def.rarity] || AD.RARITY_META.R;
         const canAfford = state.gold >= def.cost;
         const btn = document.createElement("button");
         btn.type = "button";
@@ -120,7 +121,7 @@
         btn.innerHTML = `
           <span class="rt-badge" style="background:${def.color}">${def.badge}</span>
           <span class="rt-info">
-            <strong>${def.name}</strong>
+            <strong>${def.name} <span class="rarity-badge rarity-${rarity.label}">${rarity.label}</span></strong>
             <small>💰 ${def.cost} · ${shapeInfo.icon} ${shapeInfo.label}</small>
           </span>
         `;
@@ -208,6 +209,7 @@
 
       const sellValue = tower.getSellValue();
       const shapeInfo = getShapeInfo(tower.getAttackShape());
+      const rarity = AD.RARITY_META[tower.def.rarity] || AD.RARITY_META.R;
       const tree = tower.def.upgradeTree;
 
       els.radialMenu.innerHTML = "";
@@ -223,7 +225,7 @@
       els.radialMenu.innerHTML = `
         <div class="tower-menu-header">
           <div class="radial-title" style="color:${tower.def.accent}">
-            ${tower.def.name} (Lv.${tower.level}/${tower.maxLevel})
+            ${tower.def.name} <span class="rarity-badge rarity-${rarity.label}">${rarity.label}</span> (Lv.${tower.level}/${tower.maxLevel})
           </div>
           <span class="shape-pill">${shapeInfo.icon} ${shapeInfo.label}</span>
         </div>

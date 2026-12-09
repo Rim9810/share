@@ -1,5 +1,36 @@
-// Levels Definition (1200 x 680 logical canvas coordinates)
+// Levels Definition & Theme Palettes (1200 x 680 logical canvas coordinates)
 (function (AD) {
+  const THEME_PALETTES = {
+    forest: {
+      bgTop: "#132a1d",
+      bgBottom: "#0b1912",
+      roadOuter: "#3b2f26",
+      roadInner: "#5c4938",
+      accent: "#22c55e"
+    },
+    snow: {
+      bgTop: "#172a46",
+      bgBottom: "#0f1b2e",
+      roadOuter: "#475569",
+      roadInner: "#94a3b8",
+      accent: "#38bdf8"
+    },
+    canyon: {
+      bgTop: "#361e14",
+      bgBottom: "#1f110b",
+      roadOuter: "#451a03",
+      roadInner: "#78350f",
+      accent: "#f59e0b"
+    },
+    shrine: {
+      bgTop: "#271026",
+      bgBottom: "#140814",
+      roadOuter: "#4c0519",
+      roadInner: "#7f1d1d",
+      accent: "#f43f5e"
+    }
+  };
+
   const LEVELS = [
     {
       id: 1,
@@ -252,5 +283,6 @@
     }
   ];
 
+  AD.THEME_PALETTES = THEME_PALETTES;
   AD.LEVELS = LEVELS;
 })(window.AD = window.AD || {});

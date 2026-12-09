@@ -1,22 +1,34 @@
 // Save & Load layer for Anime Defense
 (function (AD) {
   const SAVE_KEY = "anime_defense_save_v1";
+  // Đổi thành false khi muốn khôi phục cơ chế mở khóa nhân vật qua Gacha
+  const UNLOCK_ALL_TOWERS_TEMP = true;
 
   const DEFAULT_SAVE_DATA = {
     unlockedLevel: 1,
     levelStars: { "1": 0 },
     unlockedTowers: ["itadori", "megumi", "zoro", "naruto"],
     equippedTowers: ["itadori", "megumi", "zoro", "naruto"],
-    gems: 0
+    gems: 100,
+    gachaPity: 0
   };
+
+  function getAllTowerIds() {
+    return Array.isArray(AD.ALL_TOWERS)
+      ? AD.ALL_TOWERS.map((t) => t.id)
+      : [...DEFAULT_SAVE_DATA.unlockedTowers];
+  }
 
   function cloneDefault() {
     return {
       unlockedLevel: DEFAULT_SAVE_DATA.unlockedLevel,
       levelStars: { ...DEFAULT_SAVE_DATA.levelStars },
-      unlockedTowers: [...DEFAULT_SAVE_DATA.unlockedTowers],
+      unlockedTowers: UNLOCK_ALL_TOWERS_TEMP
+        ? getAllTowerIds()
+        : [...DEFAULT_SAVE_DATA.unlockedTowers],
       equippedTowers: [...DEFAULT_SAVE_DATA.equippedTowers],
-      gems: DEFAULT_SAVE_DATA.gems
+      gems: DEFAULT_SAVE_DATA.gems,
+      gachaPity: DEFAULT_SAVE_DATA.gachaPity
     };
   }
 
@@ -44,10 +56,11 @@
       ? rawObj.unlockedTowers.filter((id) => typeof id === "string" && (!validIds || validIds.includes(id)))
       : base.unlockedTowers;
 
-    if (unlockedTowers.length === 0) {
+    if (UNLOCK_ALL_TOWERS_TEMP) {
+      unlockedTowers = getAllTowerIds();
+    } else if (unlockedTowers.length === 0) {
       unlockedTowers = [...base.unlockedTowers];
     }
-    // Deduplicate
     unlockedTowers = Array.from(new Set(unlockedTowers));
 
     let equippedTowers = Array.isArray(rawObj.equippedTowers)
@@ -56,14 +69,21 @@
 
     equippedTowers = Array.from(new Set(equippedTowers)).slice(0, 4);
 
-    const gems = Number.isFinite(rawObj.gems) && rawObj.gems >= 0 ? Math.floor(rawObj.gems) : 0;
+    const gems = Number.isFinite(rawObj.gems) && rawObj.gems >= 0
+      ? Math.floor(rawObj.gems)
+      : base.gems;
+
+    const gachaPity = Number.isFinite(rawObj.gachaPity) && rawObj.gachaPity >= 0
+      ? Math.floor(rawObj.gachaPity)
+      : 0;
 
     return {
       unlockedLevel,
       levelStars,
       unlockedTowers,
       equippedTowers,
-      gems
+      gems,
+      gachaPity
     };
   }
 
@@ -100,6 +120,7 @@
   }
 
   AD.SAVE_KEY = SAVE_KEY;
+  AD.UNLOCK_ALL_TOWERS_TEMP = UNLOCK_ALL_TOWERS_TEMP;
   AD.DEFAULT_SAVE_DATA = DEFAULT_SAVE_DATA;
   AD.loadGame = loadGame;
   AD.saveGame = saveGame;

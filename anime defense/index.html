@@ -30,7 +30,8 @@
         </div>
         <div class="top-stats">
           <div class="stat-pill stars">⭐ <span id="lobby-total-stars">0 / 12</span></div>
-          <div class="stat-pill gems">💎 <span id="lobby-total-gems">0</span> Ngọc</div>
+          <div class="stat-pill gems">💎 <span id="lobby-total-gems">100</span> Ngọc</div>
+          <button type="button" id="btn-open-gacha" class="btn-gacha">🎰 Gacha</button>
           <button type="button" id="btn-open-enemy-index" class="btn-secondary">📖 Index Quái</button>
           <button type="button" id="btn-reset-save" class="btn-ghost">↺ Reset dữ liệu</button>
         </div>
@@ -50,6 +51,11 @@
           </div>
 
           <div id="selected-level-meta" class="level-meta"></div>
+
+          <div class="map-preview-box">
+            <div class="preview-caption">🗺️ Xem trước bản đồ &amp; vị trí đặt tháp</div>
+            <canvas id="lobby-map-preview" width="360" height="204"></canvas>
+          </div>
 
           <div class="equipped-section">
             <div class="section-row">
@@ -89,6 +95,39 @@
         <div class="catalog-wrapper">
           <h3>Danh Sách Nhân Vật Anime</h3>
           <div id="tower-catalog" class="tower-catalog"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GACHA MODAL -->
+    <div id="gacha-modal" class="modal-backdrop hidden">
+      <div class="modal-card gacha-card">
+        <div class="modal-header">
+          <div>
+            <h2>🎰 Triệu Hồi Gacha Nhân Vật</h2>
+            <p>Tỷ lệ: SSR 10% · SR 28% · R 62% (Trùng hoàn Ngọc, quay 10 lần chắc chắn SSR)</p>
+          </div>
+          <div class="modal-header-right">
+            <span class="stat-pill gems">💎 <span id="gacha-gems">100</span> Ngọc</span>
+            <button type="button" id="btn-close-gacha" class="btn-close">✕</button>
+          </div>
+        </div>
+
+        <div class="gacha-banner-info">
+          <div class="gacha-meta-pills">
+            <span id="gacha-pity-text" class="meta-pill">Bảo hiểm SSR: 0 / 10</span>
+            <span id="gacha-collection-text" class="meta-pill">Sưu tập: 4 / 14 nhân vật</span>
+          </div>
+          <div class="gacha-actions">
+            <button type="button" id="btn-gacha-x1" class="btn-primary">Quay x1 (50 💎)</button>
+            <button type="button" id="btn-gacha-x5" class="btn-gacha">Quay x5 (225 💎 · Đảm bảo SR+)</button>
+          </div>
+        </div>
+
+        <div class="catalog-wrapper">
+          <div id="gacha-results" class="gacha-results-grid">
+            <div class="gacha-placeholder">Nhấn Quay x1 hoặc Quay x5 để mở khóa nhân vật anime mới!</div>
+          </div>
         </div>
       </div>
     </div>
